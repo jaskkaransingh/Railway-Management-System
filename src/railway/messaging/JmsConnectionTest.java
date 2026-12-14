@@ -31,7 +31,7 @@ public class JmsConnectionTest {
         } finally {
             try {
                 if (connection != null) {
-                    connection.close();
+                    connection.close();	
                 }
                 factory.close();
             } catch (JMSException e) {

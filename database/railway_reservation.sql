@@ -144,12 +144,17 @@ MODIFY booking_status ENUM(
 UPDATE users
 SET role = 'ADMIN'
 WHERE user_id = 3;
-SELECT *
-FROM seats
-WHERE schedule_id = (
-    SELECT schedule_id
-    FROM schedules
-    WHERE train_id = 1
-    AND journey_date = '2026-11-22'
-);
+SELECT
+    s.schedule_id,
+    t.train_number,
+    t.train_name,
+    s.journey_date
+FROM schedules s
+JOIN trains t ON s.train_id = t.train_id
+ORDER BY s.schedule_id;
 
+SELECT schedule_id, seat_number, seat_class, status
+FROM seats
+WHERE schedule_id IN (6, 7)
+ORDER BY schedule_id, seat_number;
+select * from users;

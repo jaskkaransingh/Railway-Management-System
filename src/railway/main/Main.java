@@ -402,11 +402,7 @@ public class Main {
 
                 try {
 
-                    boolean registered = userService.registerUser(
-                            name,
-                            email,
-                            password
-                    );
+                    boolean registered = userService.registerUser(name,email,password);
 
                     if (registered) {
                         System.out.println("Registration successful!");
@@ -847,6 +843,7 @@ public class Main {
                             if (cancelled) {
 
                                 System.out.println("Your ticket has been cancelled.");
+                                System.out.println("HAHAHA! REFUND NHI AYEGA");
 
                             } else {
 
